@@ -1,0 +1,42 @@
+HONEYNET — COWRIE AND KALI COMMAND RECORD
+CSCE 5585 | Group 5 | Contributor: Pranay Nath
+
+Scope: November 2026 local verification session, not a complete historical installation record. Only the contributor's two VMs are covered.
+
+ENVIRONMENT
+Ubuntu Cowrie: 192.168.10.10/24
+Kali Linux: 192.168.10.20
+Cowrie SSH: TCP 2222
+VirtualBox isolated lab network
+
+1. UBUNTU HONEYPOT — VERIFIED COMMANDS
+sudo systemctl status cowrie --no-pager
+ip -br addr
+sudo tail -n 20 /home/cowrie/cowrie/var/log/cowrie/cowrie.json
+
+2. KALI LINUX — VERIFIED COMMANDS
+ping -c 4 192.168.10.10
+ssh -p 2222 root@192.168.10.10
+
+Inside the simulated Cowrie shell:
+whoami
+pwd
+uname -a
+
+To close the session:
+exit
+
+3. UBUNTU — ADDITIONAL CHECKS (execution not independently verified in this session)
+sudo ss -lntp | grep -E ':2222|:2223'
+tailscale status
+tailscale ip -4
+sudo journalctl -u cowrie -n 30 --no-pager
+
+4. VERIFIED LOCAL RESULTS
+Cowrie service active and enabled.
+Kali connectivity: 4/4 ping replies, 0% packet loss.
+Cowrie JSON logs captured SSH connections, simulated login and command input.
+Observed events: cowrie.session.connect, cowrie.client.version, cowrie.login.success, cowrie.command.input.
+
+SECURITY
+All tests were conducted against authorized lab VMs. Do not publish credentials, private keys, tokens or unredacted logs. Tailscale address and failed command typo omitted for public documentation. This record does not establish complete installation history or end-to-end SIEM test results.
