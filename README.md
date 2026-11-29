@@ -1,3 +1,106 @@
+# HoneyNet — Cybersecurity Honeypot and Attack Analysis Platform
+
+**University of North Texas (UNT)**  
+**CSCE 5585 — Network Security**  
+**Group 5 | Fall 2026**
+
+## Project Overview
+
+HoneyNet is a cybersecurity platform designed to simulate, capture, monitor, and analyze suspicious network activity within a controlled laboratory environment.
+
+The platform combines Cowrie, OpenCanary, and Wazuh SIEM to demonstrate proactive threat detection, attack behavior analysis, structured event logging, and centralized security monitoring.
+
+## Project Objectives
+
+- Establish a safe and isolated environment for attack simulation.
+- Capture suspicious login attempts and attacker commands.
+- Monitor unauthorized network service interactions.
+- Centralize security events using Wazuh SIEM.
+- Analyze attacker behavior and evaluate threat detection capabilities.
+- Demonstrate the practical applications of honeypot technologies in cybersecurity.
+
+## System Architecture
+
+![HoneyNet System Architecture](System%20Architecture%20Design.png)
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Cowrie | SSH and Telnet honeypot |
+| OpenCanary | Multi-service honeypot |
+| Wazuh SIEM | Centralized threat detection and monitoring |
+| Kali Linux | Controlled attack simulation |
+| Ubuntu Server | Cowrie honeypot hosting |
+| Oracle VirtualBox | Virtualized laboratory environment |
+| Tailscale | Private cross-system connectivity |
+| Python | Automation and threat intelligence enrichment |
+
+## How the System Works
+
+1. Kali Linux generates controlled attack traffic.
+2. Cowrie and OpenCanary capture suspicious interactions.
+3. Honeypots record attack activity in structured logs.
+4. Wazuh collects and analyzes security events.
+5. Security alerts and attack information are displayed through the Wazuh dashboard.
+
+## Team Members and Contributions
+
+| Team Member | Responsibilities |
+|---|---|
+| Pranay Nath | Cowrie deployment, Ubuntu configuration, Kali attack simulation, log analysis, and system architecture |
+| Kailebe Hayes | OpenCanary deployment, service monitoring, event logging, and automated email notifications |
+| Michael Garcia | Wazuh SIEM deployment, centralized security monitoring, and alert analysis |
+
+## Individual Contribution — Pranay Nath
+
+My contribution focuses on deploying, configuring, and testing the Cowrie honeypot using Ubuntu Server and Kali Linux.
+
+### Implementation Files
+
+- [Cowrie Implementation Documentation](Cowrie/README.md)
+- [Ubuntu and Kali Commands](Cowrie/Ubuntu_Kali_Commands.txt)
+- [System Architecture Diagram](System%20Architecture%20Design.png)
+
+### Verified Local Testing Results
+
+- Successful deployment of Cowrie as a systemd service.
+- Kali-to-Ubuntu connectivity with 0% packet loss during testing.
+- Successful controlled SSH attack simulation.
+- Captured login attempts and attacker commands.
+- Structured JSON attack event collection.
+- Tailscale configuration for private connectivity.
+
+## Problems Addressed
+
+- Safe attack simulation without targeting production systems.
+- Collection of structured attack evidence.
+- Improved visibility into attacker behavior.
+- Isolation of simulated malicious network traffic.
+- Repeatable security testing and analysis.
+- Centralized security monitoring through SIEM integration.
+
+## Security and Ethical Considerations
+
+All attack simulations were conducted within an authorized and controlled laboratory environment for academic and educational purposes.
+
+Passwords, authentication tokens, private keys, and other sensitive credentials must not be published in this repository.
+
+## Acknowledgments
+
+This project was developed collaboratively by Group 5 as part of CSCE 5585 — Network Security at the University of North Texas.
+
+This repository is forked from the original repository created by Kailebe Hayes. Original contributor attribution and OpenCanary documentation are preserved.
+
+Original repository:
+https://github.com/Kay30000/Honeypot_Project_Design-Structure
+
+---
+
+The following section contains the original OpenCanary implementation documentation contributed by Kailebe Hayes.
+
+
+
 # OpenCanary Honeypot — Kali Linux
 ## Project Overview
 
